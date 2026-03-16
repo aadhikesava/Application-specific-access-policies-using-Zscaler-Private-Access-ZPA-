@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="A pristine, modern case-study portfolio showcasing Application-Specific Access Policies using Zero Trust Architecture natively via Zscaler Private Access (ZPA)." />
+    <title>Zero Trust Architecture: Zscaler Private Access</title>
+    <!-- Tailwind CSS (Offline Compiled) -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- Lucide Icons (Offline) -->
+    <script src="lucide.min.js"></script>
+    <style>
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-50 {
+            transition-delay: 50ms;
+        }
+
+        .delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .delay-150 {
+            transition-delay: 150ms;
+        }
+
+        .delay-200 {
+            transition-delay: 200ms;
+        }
+
+        .delay-250 {
+            transition-delay: 250ms;
+        }
+
+        .delay-300 {
+            transition-delay: 300ms;
+        }
+
+        .delay-400 {
+            transition-delay: 400ms;
+        }
+
+        .delay-500 {
+            transition-delay: 500ms;
+        }
+
+        .delay-800 {
+            transition-delay: 800ms;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-950 text-slate-200 selection:bg-cyan-500/30 font-sans overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-6">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-2 text-cyan-400 font-bold text-xl tracking-tight">
+                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                <span>ZTA<span class="text-white">Project</span></span>
+            </div>
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+                <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
+                <a href="#architecture" class="hover:text-cyan-400 transition-colors">Architecture</a>
+                <a href="#workflow" class="hover:text-cyan-400 transition-colors">Workflow</a>
+                <a href="#features" class="hover:text-cyan-400 transition-colors">Features</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-cyan-900/20 blur-[120px]"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[50%] rounded-full bg-blue-900/20 blur-[100px]">
+            </div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10 flex flex-col items-center border-b border-white/5 pb-20">
+            <div
+                class="fade-in inline-flex gap-4 items-center px-4 py-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-8">
+                <span class="flex h-2 w-2 rounded-full bg-cyan-500 animate-pulse"></span>
+                Zero Trust Network Access Concept
+            </div>
+
+            <h1
+                class="fade-in delay-100 text-4xl md:text-6xl lg:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-500 text-center max-w-5xl leading-tight mb-8">
+                Application-Specific Access Policies Using <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">Zscaler Private
+                    Access (ZPA)</span>
+            </h1>
+
+            <p class="fade-in delay-200 text-lg md:text-xl text-slate-400 text-center max-w-3xl mb-12 leading-relaxed">
+                A modern approach to enterprise security: enforcing least-privilege, identity-aware,
+                application-specific access through Zero Trust Architecture to eliminate lateral movement risk.
+            </p>
+
+            <div class="fade-in delay-300 flex flex-col sm:flex-row gap-4">
+                <a href="#about"
+                    class="px-8 py-4 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg font-medium transition-all shadow-[0_0_20px_rgba(14,165,233,0.3)] flex items-center justify-center gap-2 group">
+                    View Project Overview
+                    <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#architecture"
+                    class="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/10 rounded-lg font-medium transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="network" class="w-5 h-5"></i>
+                    View Architecture
+                </a>
+            </div>
+
+            <!-- Project Metadata Labels -->
+            <div class="fade-in delay-800 mt-20 flex flex-wrap justify-center gap-4 text-xs font-mono text-slate-400">
+                <div class="px-3 py-1.5 rounded bg-slate-900 border border-slate-800 flex items-center gap-2">
+                    <span class="text-cyan-500">Complexity:</span> Medium
+                </div>
+                <div class="px-3 py-1.5 rounded bg-slate-900 border border-slate-800 flex items-center gap-2">
+                    <span class="text-blue-500">Duration:</span> 6h 0m
+                </div>
+                <div class="px-3 py-1.5 rounded bg-slate-900 border border-slate-800 flex items-center gap-2">
+                    <span class="text-purple-500">Stories:</span> 1
+                </div>
+                <div class="px-3 py-1.5 rounded bg-slate-900 border border-slate-800 flex items-center gap-2">
+                    <span class="text-green-500">Progress:</span> 0%
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Problem & Solution (About) -->
+    <section id="about" class="py-24 relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="text-center md:w-2/3 mx-auto mb-16">
+                <h3 class="text-cyan-400 font-semibold tracking-wider uppercase text-sm mb-3">The Context</h3>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-white">Beyond Traditional VPNs</h2>
+                <p class="text-slate-400 text-lg leading-relaxed">The proliferation of hybrid work and cloud-based
+                    resources has made traditional perimeter-based security models obsolete.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div
+                    class="fade-in p-8 rounded-2xl bg-gradient-to-br from-red-500/10 to-transparent border border-red-500/20 mb-8">
+                    <div class="flex items-center gap-4 mb-6 text-red-400">
+                        <i data-lucide="alert-triangle" class="w-8 h-8"></i>
+                        <h4 class="text-xl font-bold">The Problem with Legacy VPNs</h4>
+                    </div>
+                    <ul class="space-y-4 text-slate-300">
+                        <li class="flex gap-3"><span class="text-red-500 mt-1">✗</span> Overly broad network access</li>
+                        <li class="flex gap-3"><span class="text-red-500 mt-1">✗</span> High risk of lateral threat
+                            movement</li>
+                        <li class="flex gap-3"><span class="text-red-500 mt-1">✗</span> Larger, exposed attack surface
+                        </li>
+                        <li class="flex gap-3"><span class="text-red-500 mt-1">✗</span> Poor visibility and access
+                            control</li>
+                    </ul>
+                </div>
+
+                <div
+                    class="fade-in delay-200 p-8 rounded-2xl bg-gradient-to-br from-cyan-500/10 to-transparent border border-cyan-500/20 mb-8">
+                    <div class="flex items-center gap-4 mb-6 text-cyan-400">
+                        <i data-lucide="shield-check" class="w-8 h-8"></i>
+                        <h4 class="text-xl font-bold">The Zero Trust Solution (ZPA)</h4>
+                    </div>
+                    <ul class="space-y-4 text-slate-300">
+                        <li class="flex gap-3"><i data-lucide="check-circle-2"
+                                class="w-5 h-5 text-cyan-400 shrink-0 mt-0.5"></i> Identity-centric policy enforcement
+                        </li>
+                        <li class="flex gap-3"><i data-lucide="check-circle-2"
+                                class="w-5 h-5 text-cyan-400 shrink-0 mt-0.5"></i> Application-specific least privilege
+                            access</li>
+                        <li class="flex gap-3"><i data-lucide="check-circle-2"
+                                class="w-5 h-5 text-cyan-400 shrink-0 mt-0.5"></i> Direct user-to-application
+                            connections</li>
+                        <li class="flex gap-3"><i data-lucide="check-circle-2"
+                                class="w-5 h-5 text-cyan-400 shrink-0 mt-0.5"></i> Internal network remains completely
+                            hidden</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="fade-in delay-300">
+                <p
+                    class="text-slate-400 text-center max-w-4xl mx-auto leading-relaxed mt-4 bg-slate-900/50 p-8 rounded-xl border border-white/5">
+                    This project addresses these vulnerabilities by implementing a Zero Trust Architecture (ZTA) using
+                    Zscaler Private Access. The solution shifts access control from network-centric to identity-centric
+                    enforcement. Access decisions are governed dynamically based on user identity, device posture, and
+                    contextual attributes, ensuring users can only access what is explicitly required for their role.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objectives Section -->
+    <section class="py-24 bg-slate-900/50 border-y border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="text-center md:w-2/3 mx-auto mb-16">
+                <h3 class="text-cyan-400 font-semibold tracking-wider uppercase text-sm mb-3">Goals</h3>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-white">Project Objectives</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div
+                    class="fade-in p-6 rounded-xl bg-slate-800/50 border border-slate-700/50 hover:border-cyan-500/30 hover:bg-slate-800 transition-all group h-full">
+                    <div
+                        class="w-12 h-12 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Enforce Least-Privilege</h4>
+                    <p class="text-slate-400 leading-relaxed">Grant users access uniquely to the specific applications
+                        they need, nothing more.</p>
+                </div>
+
+                <div
+                    class="fade-in delay-100 p-6 rounded-xl bg-slate-800/50 border border-slate-700/50 hover:border-cyan-500/30 hover:bg-slate-800 transition-all group h-full">
+                    <div
+                        class="w-12 h-12 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="users" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Identity-Centric Security</h4>
+                    <p class="text-slate-400 leading-relaxed">Transition from broad network IPs to granular
+                        identity-based access controls.</p>
+                </div>
+
+                <div
+                    class="fade-in delay-200 p-6 rounded-xl bg-slate-800/50 border border-slate-700/50 hover:border-cyan-500/30 hover:bg-slate-800 transition-all group h-full">
+                    <div
+                        class="w-12 h-12 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="network" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Reduce Lateral Movement</h4>
+                    <p class="text-slate-400 leading-relaxed">Eliminate the risk of compromised devices scanning or
+                        traversing internal networks.</p>
+                </div>
+
+                <div
+                    class="fade-in delay-300 p-6 rounded-xl bg-slate-800/50 border border-slate-700/50 hover:border-cyan-500/30 hover:bg-slate-800 transition-all group h-full">
+                    <div
+                        class="w-12 h-12 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="globe-lock" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Hide Applications</h4>
+                    <p class="text-slate-400 leading-relaxed">Make internal corporate applications completely invisible
+                        to unauthorized users.</p>
+                </div>
+
+                <div
+                    class="fade-in delay-100 p-6 rounded-xl bg-slate-800/50 border border-slate-700/50 hover:border-cyan-500/30 hover:bg-slate-800 transition-all group h-full">
+                    <div
+                        class="w-12 h-12 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="lock-keyhole" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Context-Aware Policies</h4>
+                    <p class="text-slate-400 leading-relaxed">Evaluate identity, device health, and context dynamically
+                        at the time of access.</p>
+                </div>
+
+                <div
+                    class="fade-in delay-200 p-6 rounded-xl bg-slate-800/50 border border-slate-700/50 hover:border-cyan-500/30 hover:bg-slate-800 transition-all group h-full">
+                    <div
+                        class="w-12 h-12 rounded-lg bg-cyan-500/10 flex items-center justify-center text-cyan-400 mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="laptop" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-white mb-3">Hybrid Work Posture</h4>
+                    <p class="text-slate-400 leading-relaxed">Consistent, frictionless, and secure application access
+                        regardless of user location.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works - Workflow Diagram -->
+    <section id="workflow" class="py-24 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center md:w-2/3 mx-auto mb-16">
+                <h3 class="text-cyan-400 font-semibold tracking-wider uppercase text-sm mb-3">Workflow</h3>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-white">Authentication & Connection Flow</h2>
+            </div>
+
+            <div class="max-w-4xl mx-auto relative">
+                <!-- Vertical Line for desktop -->
+                <div
+                    class="absolute left-[39px] md:left-1/2 top-4 bottom-4 w-0.5 bg-gradient-to-b from-cyan-500 via-blue-500 to-purple-500 opacity-20 hidden md:block">
+                </div>
+
+                <div class="space-y-12">
+                    <!-- Step 1 -->
+                    <div class="fade-in flex flex-col md:flex-row gap-8 items-start md:items-center">
+                        <div class="md:w-1/2 flex md:justify-end">
+                            <div
+                                class="p-6 bg-slate-900 border border-slate-800 rounded-xl relative w-full md:w-[90%] hover:border-cyan-500/50 transition-colors">
+                                <span class="text-5xl font-extrabold text-white/5 absolute -top-4 -right-2">01</span>
+                                <h4 class="text-xl font-bold text-cyan-300 mb-2 relative z-10">Access Request</h4>
+                                <p class="text-slate-400 relative z-10">User attempts to access a specific internal
+                                    application URL from their device.</p>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden md:flex w-12 h-12 rounded-full bg-slate-950 border-4 border-cyan-500/30 items-center justify-center text-cyan-400 font-bold z-10 relative shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                            01</div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="fade-in delay-100 flex flex-col md:flex-row-reverse gap-8 items-start md:items-center">
+                        <div class="md:w-1/2 flex md:justify-start">
+                            <div
+                                class="p-6 bg-slate-900 border border-slate-800 rounded-xl relative w-full md:w-[90%] hover:border-cyan-500/50 transition-colors">
+                                <span class="text-5xl font-extrabold text-white/5 absolute -top-4 -right-2">02</span>
+                                <h4 class="text-xl font-bold text-cyan-300 mb-2 relative z-10">Identity Verification
+                                </h4>
+                                <p class="text-slate-400 relative z-10">Identity Provider (IdP) authenticates the user
+                                    using SAML/OIDC and applies MFA.</p>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden md:flex w-12 h-12 rounded-full bg-slate-950 border-4 border-cyan-500/30 items-center justify-center text-cyan-400 font-bold z-10 relative shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                            02</div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="fade-in delay-200 flex flex-col md:flex-row gap-8 items-start md:items-center">
+                        <div class="md:w-1/2 flex md:justify-end">
+                            <div
+                                class="p-6 bg-slate-900 border border-slate-800 rounded-xl relative w-full md:w-[90%] hover:border-cyan-500/50 transition-colors">
+                                <span class="text-5xl font-extrabold text-white/5 absolute -top-4 -right-2">03</span>
+                                <h4 class="text-xl font-bold text-cyan-300 mb-2 relative z-10">Device Posture Check</h4>
+                                <p class="text-slate-400 relative z-10">ZScaler Client Connector validates the
+                                    endpoint's compliance and security posture.</p>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden md:flex w-12 h-12 rounded-full bg-slate-950 border-4 border-cyan-500/30 items-center justify-center text-cyan-400 font-bold z-10 relative shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                            03</div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="fade-in delay-300 flex flex-col md:flex-row-reverse gap-8 items-start md:items-center">
+                        <div class="md:w-1/2 flex md:justify-start">
+                            <div
+                                class="p-6 bg-slate-900 border border-slate-800 rounded-xl relative w-full md:w-[90%] hover:border-cyan-500/50 transition-colors">
+                                <span class="text-5xl font-extrabold text-white/5 absolute -top-4 -right-2">04</span>
+                                <h4 class="text-xl font-bold text-cyan-300 mb-2 relative z-10">Policy Evaluation</h4>
+                                <p class="text-slate-400 relative z-10">ZPA Policy Engine dynamically checks if the user
+                                    is authorized for the highly specific app.</p>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden md:flex w-12 h-12 rounded-full bg-slate-950 border-4 border-cyan-500/30 items-center justify-center text-cyan-400 font-bold z-10 relative shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                            04</div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="fade-in delay-400 flex flex-col md:flex-row gap-8 items-start md:items-center">
+                        <div class="md:w-1/2 flex md:justify-end">
+                            <div
+                                class="p-6 bg-slate-900 border border-slate-800 rounded-xl relative w-full md:w-[90%] hover:border-cyan-500/50 transition-colors">
+                                <span class="text-5xl font-extrabold text-white/5 absolute -top-4 -right-2">05</span>
+                                <h4 class="text-xl font-bold text-cyan-300 mb-2 relative z-10">Micro-Tunnel Creation
+                                </h4>
+                                <p class="text-slate-400 relative z-10">App connector makes outbound connection to
+                                    establish a secure, encrypted one-to-one micro-tunnel.</p>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden md:flex w-12 h-12 rounded-full bg-slate-950 border-4 border-cyan-500/30 items-center justify-center text-cyan-400 font-bold z-10 relative shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                            05</div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+
+                    <!-- Step 6 -->
+                    <div class="fade-in delay-500 flex flex-col md:flex-row-reverse gap-8 items-start md:items-center">
+                        <div class="md:w-1/2 flex md:justify-start">
+                            <div
+                                class="p-6 bg-slate-900 border border-slate-800 rounded-xl relative w-full md:w-[90%] hover:border-cyan-500/50 transition-colors">
+                                <span class="text-5xl font-extrabold text-white/5 absolute -top-4 -right-2">06</span>
+                                <h4 class="text-xl font-bold text-cyan-300 mb-2 relative z-10">Access Granted</h4>
+                                <p class="text-slate-400 relative z-10">User receives highly seamless TCP/UDP access
+                                    solely to the requested application.</p>
+                            </div>
+                        </div>
+                        <div
+                            class="hidden md:flex w-12 h-12 rounded-full bg-slate-950 border-4 border-cyan-500/30 items-center justify-center text-cyan-400 font-bold z-10 relative shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                            06</div>
+                        <div class="md:w-1/2"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="py-24 bg-slate-900/50 border-y border-white/5 relative overflow-hidden">
+        <div
+            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[600px] bg-gradient-to-r from-blue-900/10 via-cyan-900/10 to-purple-900/10 rounded-full blur-[100px] pointer-events-none">
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center md:w-2/3 mx-auto mb-16">
+                <h3 class="text-cyan-400 font-semibold tracking-wider uppercase text-sm mb-3">Ecosystem</h3>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-white">Zero Trust System Architecture</h2>
+                <p class="text-slate-400 text-lg leading-relaxed">A conceptual overview of how ZPA mediates connections
+                    without exposing the network.</p>
+            </div>
+
+            <div
+                class="fade-in delay-200 max-w-5xl mx-auto border border-slate-700 bg-slate-950/80 backdrop-blur rounded-2xl p-8 md:p-12 shadow-2xl relative">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-8 relative z-10">
+
+                    <!-- User Side -->
+                    <div class="flex flex-col items-center gap-4 w-full lg:w-1/4">
+                        <div
+                            class="w-20 h-20 rounded-2xl bg-slate-800 border-2 border-slate-600 flex items-center justify-center shadow-lg">
+                            <i data-lucide="laptop" class="w-10 h-10 text-slate-300"></i>
+                        </div>
+                        <div class="text-center">
+                            <h5 class="font-bold text-white">End User</h5>
+                            <p class="text-xs text-slate-400 mt-1">ZScaler Client Connector</p>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Lines -->
+                    <div class="hidden lg:flex grow flex-col items-center relative h-[100px]">
+                        <div class="w-full border-t-2 border-dashed border-cyan-500/50 absolute top-1/2"></div>
+                        <i data-lucide="users"
+                            class="w-6 h-6 text-cyan-400 absolute top-1/2 -translate-y-1/2 left-1/4 bg-slate-950 p-1"></i>
+                        <i data-lucide="lock-keyhole"
+                            class="w-6 h-6 text-cyan-400 absolute top-1/2 -translate-y-1/2 right-1/4 bg-slate-950 p-1"></i>
+                    </div>
+
+                    <!-- Middle Cloud -->
+                    <div
+                        class="flex flex-col items-center p-6 border-2 border-cyan-500/30 bg-cyan-950/20 rounded-2xl w-full lg:w-1/3 shadow-[0_0_30px_rgba(6,182,212,0.15)] ring-1 ring-cyan-500/20">
+                        <i data-lucide="cloud" class="w-12 h-12 text-cyan-400 mb-4"></i>
+                        <h5 class="font-bold text-white text-center">ZScaler Private Access (ZPA)</h5>
+                        <div class="mt-4 flex gap-2 justify-center flex-wrap">
+                            <span
+                                class="text-[10px] uppercase font-bold px-2 py-1 bg-slate-800 text-slate-300 rounded">Policy
+                                Engine</span>
+                            <span
+                                class="text-[10px] uppercase font-bold px-2 py-1 bg-slate-800 text-slate-300 rounded">IdP
+                                Integration</span>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Lines -->
+                    <div class="hidden lg:flex grow flex-col items-center relative h-[100px]">
+                        <div class="w-full border-t-2 border-dashed border-cyan-500/50 absolute top-1/2"></div>
+                        <i data-lucide="check-circle-2"
+                            class="w-6 h-6 text-green-400 absolute top-1/2 -translate-y-1/2 right-1/4 bg-slate-950 p-1"></i>
+                    </div>
+
+                    <!-- App Side -->
+                    <div class="flex flex-col items-center gap-4 w-full lg:w-1/4">
+                        <div class="p-4 rounded-xl border-2 border-slate-700 bg-slate-900 w-full relative">
+                            <div
+                                class="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-slate-950 rounded-full border border-slate-700">
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="database" class="text-green-400 w-6 h-6"></i>
+                                <span class="text-sm font-semibold">Authorized App</span>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl border-2 border-red-500/30 bg-red-950/20 opacity-50 w-full">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="server" class="text-red-400 w-6 h-6"></i>
+                                <span class="text-sm line-through">Blocked Network</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features & Benefits Grid -->
+    <section id="features" class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="text-center md:w-2/3 mx-auto mb-16">
+                <h3 class="text-cyan-400 font-semibold tracking-wider uppercase text-sm mb-3">Capabilities</h3>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-white">Key Features & Benefits</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Features List -->
+                <div class="fade-in flex items-center gap-4 p-4 rounded-lg bg-slate-900 border border-slate-800">
+                    <i data-lucide="check" class="text-cyan-400 w-5 h-5 shrink-0"></i>
+                    <span class="font-semibold text-slate-200">Zero Trust Architecture</span>
+                </div>
+                <div
+                    class="fade-in delay-50 flex items-center gap-4 p-4 rounded-lg bg-slate-900 border border-slate-800">
+                    <i data-lucide="check" class="text-cyan-400 w-5 h-5 shrink-0"></i>
+                    <span class="font-semibold text-slate-200">Application-Level Segmentation</span>
+                </div>
+                <div
+                    class="fade-in delay-100 flex items-center gap-4 p-4 rounded-lg bg-slate-900 border border-slate-800">
+                    <i data-lucide="check" class="text-cyan-400 w-5 h-5 shrink-0"></i>
+                    <span class="font-semibold text-slate-200">Identity-Aware Enforcement</span>
+                </div>
+                <div
+                    class="fade-in delay-150 flex items-center gap-4 p-4 rounded-lg bg-slate-900 border border-slate-800">
+                    <i data-lucide="check" class="text-cyan-400 w-5 h-5 shrink-0"></i>
+                    <span class="font-semibold text-slate-200">Device Posture Validation</span>
+                </div>
+                <div
+                    class="fade-in delay-200 flex items-center gap-4 p-4 rounded-lg bg-slate-900 border border-slate-800">
+                    <i data-lucide="check" class="text-cyan-400 w-5 h-5 shrink-0"></i>
+                    <span class="font-semibold text-slate-200">Invisible Apps to Analytics</span>
+                </div>
+                <div
+                    class="fade-in delay-250 flex items-center gap-4 p-4 rounded-lg bg-slate-900 border border-slate-800">
+                    <i data-lucide="check" class="text-cyan-400 w-5 h-5 shrink-0"></i>
+                    <span class="font-semibold text-slate-200">Dynamic Contextual Control</span>
+                </div>
+            </div>
+
+            <div class="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Benefits -->
+                <div class="fade-in delay-200 border-l-2 border-cyan-500 pl-6 py-2">
+                    <h5 class="font-bold text-white mb-2">Reduced Attack Surface</h5>
+                    <p class="text-sm text-slate-400">By granting one-to-one connections instead of broad subnet access.
+                    </p>
+                </div>
+                <div class="fade-in delay-300 border-l-2 border-cyan-500 pl-6 py-2">
+                    <h5 class="font-bold text-white mb-2">Better Compliance</h5>
+                    <p class="text-sm text-slate-400">Granular logging and strict identity enforcement.</p>
+                </div>
+                <div class="fade-in delay-400 border-l-2 border-cyan-500 pl-6 py-2">
+                    <h5 class="font-bold text-white mb-2">Secure Remote Access</h5>
+                    <p class="text-sm text-slate-400">Alternative to VPNs completely eliminating lateral movement.</p>
+                </div>
+                <div class="fade-in delay-500 border-l-2 border-cyan-500 pl-6 py-2">
+                    <h5 class="font-bold text-white mb-2">Stronger Visibility</h5>
+                    <p class="text-sm text-slate-400">Per-user, per-app analytics and continuous posture monitoring.</p>
+                </div>
+                <div class="fade-in delay-600 border-l-2 border-cyan-500 pl-6 py-2">
+                    <h5 class="font-bold text-white mb-2">Improved UX</h5>
+                    <p class="text-sm text-slate-400">Seamless, transparent connectivity compared to manual VPN tunnels.
+                    </p>
+                </div>
+                <div class="fade-in delay-700 border-l-2 border-cyan-500 pl-6 py-2">
+                    <h5 class="font-bold text-white mb-2">Cloud Scalability</h5>
+                    <p class="text-sm text-slate-400">Built for hybrid infra without backhauling traffic.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases & Outcomes -->
+    <section class="py-24 bg-slate-900/50 border-y border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+
+                <div class="fade-in">
+                    <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                        <i data-lucide="users" class="text-cyan-400"></i>
+                        Real-World Use Cases
+                    </h3>
+                    <div class="space-y-4">
+                        <div
+                            class="flex gap-4 p-5 rounded-xl bg-slate-800/40 border border-slate-700/50 hover:border-cyan-500/30 transition-colors">
+                            <div
+                                class="w-8 h-8 rounded-full bg-cyan-950 text-cyan-400 flex items-center justify-center font-bold text-sm shrink-0">
+                                1</div>
+                            <p class="text-slate-300 mt-1.5">Remote employees accessing highly sensitive HR portals
+                                securely.</p>
+                        </div>
+                        <div
+                            class="flex gap-4 p-5 rounded-xl bg-slate-800/40 border border-slate-700/50 hover:border-cyan-500/30 transition-colors">
+                            <div
+                                class="w-8 h-8 rounded-full bg-cyan-950 text-cyan-400 flex items-center justify-center font-bold text-sm shrink-0">
+                                2</div>
+                            <p class="text-slate-300 mt-1.5">Developers requiring SSH access only to designated dev
+                                servers.</p>
+                        </div>
+                        <div
+                            class="flex gap-4 p-5 rounded-xl bg-slate-800/40 border border-slate-700/50 hover:border-cyan-500/30 transition-colors">
+                            <div
+                                class="w-8 h-8 rounded-full bg-cyan-950 text-cyan-400 flex items-center justify-center font-bold text-sm shrink-0">
+                                3</div>
+                            <p class="text-slate-300 mt-1.5">Third-party contractors accessing conditionally approved
+                                B2B resources.</p>
+                        </div>
+                        <div
+                            class="flex gap-4 p-5 rounded-xl bg-slate-800/40 border border-slate-700/50 hover:border-cyan-500/30 transition-colors">
+                            <div
+                                class="w-8 h-8 rounded-full bg-cyan-950 text-cyan-400 flex items-center justify-center font-bold text-sm shrink-0">
+                                4</div>
+                            <p class="text-slate-300 mt-1.5">Global hybrid workforce maintaining access parity with
+                                office workers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fade-in delay-200">
+                    <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                        <i data-lucide="shield-check" class="text-cyan-400"></i>
+                        Project Outcomes
+                    </h3>
+                    <div class="grid gap-4">
+                        <div
+                            class="flex items-center gap-6 p-6 rounded-xl bg-gradient-to-r from-slate-800 to-transparent border border-slate-700/50">
+                            <div
+                                class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 w-1/3">
+                                Minimized</div>
+                            <div class="text-sm text-slate-300 w-2/3 border-l border-slate-700 pl-6">Unauthorized
+                                lateral access risk across subnets</div>
+                        </div>
+                        <div
+                            class="flex items-center gap-6 p-6 rounded-xl bg-gradient-to-r from-slate-800 to-transparent border border-slate-700/50">
+                            <div
+                                class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 w-1/3">
+                                100%</div>
+                            <div class="text-sm text-slate-300 w-2/3 border-l border-slate-700 pl-6">Elimination of
+                                public IP exposure for protected apps</div>
+                        </div>
+                        <div
+                            class="flex items-center gap-6 p-6 rounded-xl bg-gradient-to-r from-slate-800 to-transparent border border-slate-700/50">
+                            <div
+                                class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 w-1/3">
+                                Stronger</div>
+                            <div class="text-sm text-slate-300 w-2/3 border-l border-slate-700 pl-6">Identity &
+                                posture-driven dynamic access control</div>
+                        </div>
+                        <div
+                            class="flex items-center gap-6 p-6 rounded-xl bg-gradient-to-r from-slate-800 to-transparent border border-slate-700/50">
+                            <div
+                                class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 w-1/3">
+                                Improved</div>
+                            <div class="text-sm text-slate-300 w-2/3 border-l border-slate-700 pl-6">Auditing
+                                capabilities and end-user hybrid experience</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack section -->
+    <section class="py-24">
+        <div class="container mx-auto px-6">
+            <div class="text-center md:w-2/3 mx-auto mb-16">
+                <h3 class="text-cyan-400 font-semibold tracking-wider uppercase text-sm mb-3">Technologies</h3>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-white">Core Disciplines & Tech Stack</h2>
+            </div>
+            <div class="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
+                <div
+                    class="fade-in delay-50 px-6 py-3 rounded-full bg-slate-900 border border-slate-700 text-sm font-medium text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors shadow-sm">
+                    Zscaler Private Access (ZPA)</div>
+                <div
+                    class="fade-in delay-100 px-6 py-3 rounded-full bg-slate-900 border border-slate-700 text-sm font-medium text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors shadow-sm">
+                    Zero Trust Architecture (ZTA)</div>
+                <div
+                    class="fade-in delay-150 px-6 py-3 rounded-full bg-slate-900 border border-slate-700 text-sm font-medium text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors shadow-sm">
+                    Identity Access Management (IAM)</div>
+                <div
+                    class="fade-in delay-200 px-6 py-3 rounded-full bg-slate-900 border border-slate-700 text-sm font-medium text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors shadow-sm">
+                    Cybersecurity</div>
+                <div
+                    class="fade-in delay-250 px-6 py-3 rounded-full bg-slate-900 border border-slate-700 text-sm font-medium text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors shadow-sm">
+                    Cloud Security</div>
+                <div
+                    class="fade-in delay-300 px-6 py-3 rounded-full bg-slate-900 border border-slate-700 text-sm font-medium text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors shadow-sm">
+                    Policy Enforcement</div>
+                <div
+                    class="fade-in delay-350 px-6 py-3 rounded-full bg-slate-900 border border-slate-700 text-sm font-medium text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 transition-colors shadow-sm">
+                    Secure Remote Access</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-white/5 py-12 relative overflow-hidden">
+        <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent">
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div>
+                    <div class="flex items-center gap-2 text-cyan-400 font-bold text-xl tracking-tight mb-2">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        <span>ZTA<span class="text-white">Project</span></span>
+                    </div>
+                    <p class="text-sm text-slate-500 max-w-md">
+                        Application-Specific Access Policies Using Zscaler Private Access (ZPA)
+                    </p>
+                    <span
+                        class="inline-block mt-3 px-2 py-1 bg-slate-900 rounded text-xs font-semibold text-slate-400 tracking-widest uppercase">
+                        Cybersecurity Domain
+                    </span>
+                </div>
+
+                <div class="flex gap-4">
+                    <button disabled
+                        class="px-6 py-2.5 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 flex items-center gap-2 text-sm font-medium cursor-not-allowed">
+                        <i data-lucide="github" class="w-4 h-4"></i>
+                        View Source (Private)
+                    </button>
+                    <button disabled
+                        class="px-6 py-2.5 rounded-lg bg-cyan-900/20 border border-cyan-800/50 text-cyan-400 flex items-center gap-2 text-sm font-medium cursor-not-allowed">
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                        Live Demo Offline
+                    </button>
+                </div>
+            </div>
+
+            <div
+                class="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500 font-medium">
+                <p>Academic/Portfolio Reference Build. Not actively deployed to production.</p>
+                <p>Designed for Cybersecurity Architecture Showcase • 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Offline Logic script -->
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
